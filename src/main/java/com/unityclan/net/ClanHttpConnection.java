@@ -16,6 +16,7 @@ import okhttp3.Response;
 
 /** HTTP adapter using RuneLite's injected OkHttpClient. */
 public final class ClanHttpConnection {
+    private static final String USER_AGENT = "UnityClanRuneLitePlugin/1.0 (+https://github.com/ZedAfterliferp/unity-clan-runelite)";
     private static volatile OkHttpClient sharedClient;
     private final String url;
     private final Map<String, String> headers = new LinkedHashMap<>();
@@ -45,7 +46,8 @@ public final class ClanHttpConnection {
         if (executed) return;
         OkHttpClient client = sharedClient;
         if (client == null) throw new IOException("RuneLite HTTP client is not initialized");
-        Request.Builder request = new Request.Builder().url(url);
+        Request.Builder request = new Request.Builder().url(url)
+                .header("User-Agent", USER_AGENT);
         for (Map.Entry<String, String> header : headers.entrySet()) request.header(header.getKey(), header.getValue());
         if (!"GET".equals(method)) {
             byte[] bytes = requestBytes == null ? new byte[0] : requestBytes.toByteArray();
