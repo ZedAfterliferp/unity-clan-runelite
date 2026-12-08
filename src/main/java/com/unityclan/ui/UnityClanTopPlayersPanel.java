@@ -233,7 +233,6 @@ public class UnityClanTopPlayersPanel extends JPanel
         ClanHttpConnection connection = ClanHttpConnection.open(BULK_URL);
         connection.setRequestMethod("GET");
         connection.setRequestProperty("Accept", "application/json");
-        connection.setRequestProperty("User-Agent", "UnityClanRuneLitePlugin/1.0");
         connection.setConnectTimeout(10000);
         connection.setReadTimeout(30000);
         try
