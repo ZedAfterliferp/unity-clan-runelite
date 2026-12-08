@@ -66,6 +66,7 @@ public final class UnityClanWeeklyXpPanel extends JPanel {
     private boolean connected;
     private boolean loading;
     private long nextFetchAt;
+    private javax.swing.Timer refreshTimer;
 
     public UnityClanWeeklyXpPanel() {
         setLayout(new BoxLayout(this, BoxLayout.Y_AXIS));
@@ -114,8 +115,14 @@ public final class UnityClanWeeklyXpPanel extends JPanel {
         loadCache();
         loadPreviousCache();
         render();
-        javax.swing.Timer timer = new javax.swing.Timer(60000, e -> tick());
-        timer.start();
+        refreshTimer = new javax.swing.Timer(60000, e -> tick());
+        refreshTimer.start();
+    }
+
+    public void stopTimer() {
+        if (refreshTimer != null) {
+            refreshTimer.stop();
+        }
     }
 
     private JPanel statBox(String title, JLabel value) {
