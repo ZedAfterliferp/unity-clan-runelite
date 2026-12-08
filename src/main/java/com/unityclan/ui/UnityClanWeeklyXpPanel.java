@@ -326,7 +326,6 @@ public final class UnityClanWeeklyXpPanel extends JPanel {
                 + "&endDate=" + URLEncoder.encode(end, "UTF-8");
         ClanHttpConnection conn = ClanHttpConnection.open(url);
         conn.setRequestProperty("Accept", "application/json");
-        conn.setRequestProperty("User-Agent", "UnityClanRuneLitePlugin/1.0");
         conn.setConnectTimeout(10000); conn.setReadTimeout(30000);
         try {
             int code = conn.getResponseCode();
