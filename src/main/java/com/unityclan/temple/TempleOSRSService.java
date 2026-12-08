@@ -111,11 +111,6 @@ public class TempleOSRSService
                 "application/json"
         );
 
-        connection.setRequestProperty(
-                "User-Agent",
-                "UnityClanRuneLitePlugin/1.0"
-        );
-
         connection.setConnectTimeout(10000);
         connection.setReadTimeout(15000);
 
