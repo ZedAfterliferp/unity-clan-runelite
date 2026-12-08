@@ -129,7 +129,11 @@ public class UnityClanPlugin extends Plugin
 		running = false;
 
 
-		if (panel != null) panel.stopRandomEvents();
+		if (panel != null)
+		{
+			panel.stopRandomEvents();
+			panel.stopWeeklyXpTimer();
+		}
 
 		SwingUtilities.invokeLater(() ->
 		{
