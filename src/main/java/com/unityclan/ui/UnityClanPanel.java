@@ -94,6 +94,7 @@ public class UnityClanPanel extends PluginPanel
         parent.add(Box.createVerticalStrut(5));
     }
     public void stopRandomEvents() { randomEventsPanel.setPolling(false); }
+    public void stopWeeklyXpTimer() { dashboard.stopWeeklyXpTimer(); }
 
     public void updateClanInfo(String clanName, boolean inClan)
     {
