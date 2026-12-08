@@ -538,6 +538,11 @@ public class UnityClanDashboard extends JPanel
         return Box.createVerticalStrut(height);
     }
 
+    public void stopWeeklyXpTimer()
+    {
+        weeklyXpPanel.stopTimer();
+    }
+
     public void updateMembers(List<ClanMemberInfo> members)
     {
         weeklyXpPanel.updateMembers(members);
